@@ -1,0 +1,5 @@
+{
+  "name": "Storyboard AI",
+  "description": "An AI-powered application for storyboard artists to generate frames from prompts, maintain stylistic consistency, create videos from images, and chat with an assistant.",
+  "requestFramePermissions": []
+}
