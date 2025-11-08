@@ -2,23 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪶</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Storyboard AI</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              elegant: {
+                50: '#fdfcfb',
+                100: '#faf8f5',
+                200: '#f5f1ea',
+                300: '#ede6db',
+                400: '#e3d7c8',
+                500: '#d4c4b0',
+                600: '#b8a088',
+                700: '#9d7f65',
+                800: '#7a5f48',
+                900: '#5a4535',
+              }
+            }
+          }
+        }
+      }
+    </script>
     <style>
       /* For custom scrollbars */
       ::-webkit-scrollbar {
         width: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #2d3748; /* gray-800 */
+        background: #f5f1ea;
       }
       ::-webkit-scrollbar-thumb {
-        background: #4a5568; /* gray-600 */
-        border-radius: 4px;
+        background: #d4c4b0;
+        border-radius: 8px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #718096; /* gray-500 */
+        background: #b8a088;
       }
     </style>
   <script type="importmap">
@@ -36,7 +59,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-  <body class="bg-gray-900 text-gray-100">
+  <body class="bg-elegant-100 text-elegant-900">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

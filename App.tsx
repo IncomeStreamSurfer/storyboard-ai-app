@@ -291,11 +291,11 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col">
+    <div className="min-h-screen bg-elegant-100 text-elegant-900 flex flex-col">
       {currentStory && (
-        <Header 
-            activeView={activeView} 
-            setActiveView={setActiveView} 
+        <Header
+            activeView={activeView}
+            setActiveView={setActiveView}
             onGoToLibrary={handleGoToLibrary}
             onSaveStory={handleSaveStory}
         />
@@ -303,10 +303,10 @@ const App: React.FC = () => {
       <main className="flex-grow p-4 md:p-8">
         {renderContent()}
       </main>
-      <Chatbot 
-        isOpen={isChatOpen} 
+      <Chatbot
+        isOpen={isChatOpen}
         onToggle={() => setIsChatOpen(!isChatOpen)}
-        messages={chatMessages} 
+        messages={chatMessages}
         onSendMessage={handleSendChatMessage}
       />
     </div>

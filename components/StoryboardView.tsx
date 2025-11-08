@@ -10,19 +10,19 @@ interface StoryboardViewProps {
 }
 
 const Frame: React.FC<{ frame: StoryboardFrame; index: number }> = ({ frame, index }) => (
-    <div className="bg-gray-800 rounded-lg overflow-hidden shadow-lg flex flex-col animate-fade-in">
-        <div className="relative w-full aspect-video bg-gray-700 flex items-center justify-center">
+    <div className="bg-elegant-50 rounded-3xl overflow-hidden shadow-lg flex flex-col animate-fade-in border border-elegant-300 hover:shadow-2xl transition-all duration-300">
+        <div className="relative w-full aspect-video bg-elegant-200 flex items-center justify-center">
             {frame.isLoading ? (
                 <LoadingSpinner />
             ) : (
                 <img src={frame.imageUrl} alt={frame.prompt} className="w-full h-full object-cover" crossOrigin="anonymous" />
             )}
-            <div className="absolute top-2 left-2 bg-black bg-opacity-50 text-white text-xs font-bold px-2 py-1 rounded">
+            <div className="absolute top-2 left-2 bg-elegant-900 bg-opacity-80 text-elegant-50 text-xs font-bold px-3 py-1.5 rounded-full">
                 Frame {index + 1}
             </div>
         </div>
         <div className="p-4 flex-grow">
-            <p className="text-gray-300 text-sm">{frame.prompt}</p>
+            <p className="text-elegant-800 text-sm">{frame.prompt}</p>
         </div>
     </div>
 );
@@ -141,13 +141,13 @@ const StoryboardView: React.FC<StoryboardViewProps> = ({ context, frames, onAddF
   return (
     <div className="flex flex-col h-full max-w-7xl mx-auto">
         <div className="text-center mb-6 relative">
-            <h2 className="text-3xl font-bold">{context.title || 'My Storyboard'}</h2>
-            <p className="text-gray-400">{context.genre} | {context.style}</p>
+            <h2 className="text-3xl font-bold text-elegant-900">{context.title || 'My Storyboard'}</h2>
+            <p className="text-elegant-700">{context.genre} | {context.style}</p>
             {frames.length > 0 && (
                  <button
                     onClick={handleDownloadPdf}
                     disabled={isDownloading}
-                    className="absolute top-0 right-0 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors"
+                    className="absolute top-0 right-0 inline-flex items-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-full shadow-md text-elegant-50 bg-elegant-700 hover:bg-elegant-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-elegant-600 disabled:bg-elegant-400 disabled:cursor-not-allowed transition-all duration-300 hover:shadow-lg"
                 >
                     {isDownloading ? <LoadingSpinner /> : 'Download PDF'}
                 </button>
@@ -156,7 +156,7 @@ const StoryboardView: React.FC<StoryboardViewProps> = ({ context, frames, onAddF
 
         <div className="flex-grow overflow-y-auto pr-2">
             {frames.length === 0 && !isAdding && (
-                 <div className="text-center text-gray-500 py-10">
+                 <div className="text-center text-elegant-600 py-10">
                     <p>Your storyboard is empty.</p>
                     <p>Add your first frame below!</p>
                 </div>
@@ -168,21 +168,21 @@ const StoryboardView: React.FC<StoryboardViewProps> = ({ context, frames, onAddF
             </div>
              <div ref={endOfFramesRef} />
         </div>
-        
-        <div className="mt-6 pt-4 border-t border-gray-700">
+
+        <div className="mt-6 pt-4 border-t border-elegant-300">
             <form onSubmit={handleSubmit} className="flex gap-4">
                 <input
                     type="text"
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder="Enter a prompt for the next frame..."
-                    className="flex-grow bg-gray-700 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    className="flex-grow bg-white border-2 border-elegant-300 rounded-full shadow-sm py-3 px-5 text-elegant-900 placeholder-elegant-500 focus:outline-none focus:ring-2 focus:ring-elegant-500 focus:border-elegant-500 transition-all"
                     disabled={isAdding}
                 />
                 <button
                     type="submit"
                     disabled={isAdding || !prompt.trim()}
-                    className="inline-flex items-center px-6 py-3 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors"
+                    className="inline-flex items-center px-8 py-3 border border-transparent text-sm font-medium rounded-full shadow-md text-elegant-50 bg-elegant-700 hover:bg-elegant-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-elegant-600 disabled:bg-elegant-400 disabled:cursor-not-allowed transition-all duration-300 hover:shadow-lg transform hover:scale-105"
                 >
                     {isAdding ? <LoadingSpinner /> : 'Add Frame'}
                 </button>

@@ -17,11 +17,11 @@ const StoryCard: React.FC<{
     onDownload: () => void;
 }> = ({ story, onSelect, onDelete, onDownload }) => {
     return (
-        <div 
-            className="bg-gray-800 rounded-lg shadow-lg transition-all duration-200 ease-in-out hover:shadow-indigo-500/30 hover:ring-2 hover:ring-indigo-500 flex flex-col overflow-hidden"
+        <div
+            className="bg-elegant-50 rounded-3xl shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-elegant-400 flex flex-col overflow-hidden border border-elegant-300"
         >
             <div onClick={onSelect} className="flex-grow cursor-pointer">
-                <div className="aspect-video bg-gray-700 flex items-center justify-center text-gray-500">
+                <div className="aspect-video bg-elegant-200 flex items-center justify-center text-elegant-400">
                     {story.previewImageUrl ? (
                         <img src={story.previewImageUrl} alt={story.title || 'Story preview'} className="w-full h-full object-cover" />
                     ) : (
@@ -31,16 +31,16 @@ const StoryCard: React.FC<{
                     )}
                 </div>
                 <div className="p-4">
-                    <h3 className="text-lg font-bold text-white truncate">{story.title || 'Untitled Story'}</h3>
-                    <p className="text-gray-400 mt-1 text-sm capitalize">{story.genre}</p>
-                    <p className="text-xs text-gray-500 mt-2">Style: <span className="font-medium text-gray-400">{story.style}</span></p>
+                    <h3 className="text-lg font-bold text-elegant-900 truncate">{story.title || 'Untitled Story'}</h3>
+                    <p className="text-elegant-700 mt-1 text-sm capitalize">{story.genre}</p>
+                    <p className="text-xs text-elegant-600 mt-2">Style: <span className="font-medium text-elegant-800">{story.style}</span></p>
                 </div>
             </div>
-            
-            <div className="p-2 border-t border-gray-700 flex items-center justify-end space-x-2">
-                <button 
+
+            <div className="p-2 border-t border-elegant-300 flex items-center justify-end space-x-2">
+                <button
                     onClick={onDownload}
-                    className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 transition-colors"
+                    className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-full text-elegant-800 bg-elegant-200 hover:bg-elegant-300 transition-all duration-300 shadow-sm hover:shadow-md"
                     aria-label="Download story"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -48,9 +48,9 @@ const StoryCard: React.FC<{
                     </svg>
                     Download
                 </button>
-                <button 
+                <button
                     onClick={onDelete}
-                    className="p-1.5 bg-gray-700 rounded-full text-gray-400 hover:bg-red-500 hover:text-white transition-colors"
+                    className="p-1.5 bg-elegant-200 rounded-full text-elegant-700 hover:bg-red-100 hover:text-red-600 transition-all duration-300"
                     aria-label="Delete story"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -66,7 +66,7 @@ const CreateStoryCard: React.FC<{ onClick: () => void }> = ({ onClick }) => {
     return (
         <div
             onClick={onClick}
-            className="h-full border-2 border-dashed border-gray-600 rounded-lg flex items-center justify-center text-gray-400 cursor-pointer hover:bg-gray-800 hover:border-indigo-500 hover:text-indigo-400 transition-colors"
+            className="h-full border-2 border-dashed border-elegant-400 rounded-3xl flex items-center justify-center text-elegant-600 cursor-pointer hover:bg-elegant-200 hover:border-elegant-600 hover:text-elegant-800 transition-all duration-300 shadow-sm hover:shadow-lg"
         >
             <div className="text-center">
                  <svg xmlns="http://www.w3.org/2000/svg" className="mx-auto h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -99,16 +99,16 @@ const StoryLibrary: React.FC<StoryLibraryProps> = ({ stories, onSelectStory, onC
     return (
         <div className="max-w-7xl mx-auto animate-fade-in">
             <div className="text-center mb-8">
-                <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">Your Story Library</h1>
-                <p className="mt-3 max-w-md mx-auto text-lg text-gray-400 sm:text-xl md:mt-5 md:max-w-3xl">
+                <h1 className="text-4xl font-extrabold tracking-tight text-elegant-900 sm:text-5xl md:text-6xl">Your Story Library</h1>
+                <p className="mt-3 max-w-md mx-auto text-lg text-elegant-700 sm:text-xl md:mt-5 md:max-w-3xl">
                     Select a project to continue or start a new adventure.
                 </p>
             </div>
 
             <div className="flex justify-center mb-8">
-                 <button 
+                 <button
                     onClick={handleImportClick}
-                    className="inline-flex items-center px-4 py-2 border border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-900"
+                    className="inline-flex items-center px-6 py-3 border-2 border-elegant-400 text-sm font-medium rounded-full shadow-md text-elegant-800 bg-elegant-50 hover:bg-elegant-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-elegant-500 transition-all duration-300 hover:shadow-lg"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -125,11 +125,11 @@ const StoryLibrary: React.FC<StoryLibraryProps> = ({ stories, onSelectStory, onC
             </div>
 
             {stories.length === 0 ? (
-                 <div className="text-center text-gray-500 py-10">
+                 <div className="text-center text-elegant-700 py-10">
                     <p className="text-lg">Your library is empty.</p>
-                    <button 
+                    <button
                         onClick={onCreateNew}
-                        className="mt-4 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                        className="mt-4 inline-flex items-center px-8 py-4 border border-transparent text-base font-medium rounded-full shadow-lg text-elegant-50 bg-elegant-700 hover:bg-elegant-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-elegant-600 transition-all duration-300 hover:shadow-xl transform hover:scale-105"
                     >
                         Create Your First Story
                     </button>
@@ -138,8 +138,8 @@ const StoryLibrary: React.FC<StoryLibraryProps> = ({ stories, onSelectStory, onC
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                     <CreateStoryCard onClick={onCreateNew} />
                     {stories.map(story => (
-                        <StoryCard 
-                            key={story.id} 
+                        <StoryCard
+                            key={story.id}
                             story={story}
                             onSelect={() => onSelectStory(story.id)}
                             onDelete={() => onDeleteStory(story.id)}
